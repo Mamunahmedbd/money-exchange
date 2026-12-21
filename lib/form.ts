@@ -1,39 +1,60 @@
 import { z } from "zod";
 import { CURRENCIES, parseAmount } from "./money";
 
+/**
+ * Server code never returns display text. It returns codes that the UI looks up in the
+ * `feedback` and `validation` message namespaces, so the language is chosen in one place.
+ */
+export type FeedbackCode =
+  | "checkFields"
+  | "unknownRecord"
+  | "recordMissing"
+  | "invalidAdmin"
+  | "transactionAdded"
+  | "transactionUpdated"
+  | "transactionDeleted"
+  | "entryAdded"
+  | "entryUpdated"
+  | "entryDeleted"
+  | "rateUpdated"
+  | "enterCredentials"
+  | "wrongCredentials"
+  | "tooManyAttempts";
+
 export interface FormState {
   status: "idle" | "success" | "error";
   /** Changes on every submit so forms can remount with fresh defaults. */
   id: number;
-  message?: string;
+  message?: FeedbackCode;
+  /** Field name to validation codes. */
   errors?: Record<string, string[] | undefined>;
   values?: Record<string, string>;
 }
 
 export const initialFormState: FormState = { status: "idle", id: 0 };
 
-export const objectId = z.string().regex(/^[a-f0-9]{24}$/, "Invalid selection");
+export const objectId = z.string().regex(/^[a-f0-9]{24}$/, "selectionInvalid");
 
 export const ledgerFields = {
-  date: z.iso.date("Choose a valid date"),
-  currency: z.enum(CURRENCIES, "Choose a currency"),
+  date: z.iso.date("dateInvalid"),
+  currency: z.enum(CURRENCIES, "currencyInvalid"),
   amount: z.string().transform((value, ctx) => {
     const minor = parseAmount(value);
     if (minor === null) {
-      ctx.addIssue({ code: "custom", message: "Enter a positive amount (up to 2 decimals)" });
+      ctx.addIssue({ code: "custom", message: "amountInvalid" });
       return z.NEVER;
     }
     return minor;
   }),
-  note: z.string().trim().max(200, "Keep the note under 200 characters"),
+  note: z.string().trim().max(200, "noteTooLong"),
 };
 
-export function success(message: string): FormState {
+export function success(message: FeedbackCode): FormState {
   return { status: "success", id: Date.now(), message };
 }
 
 export function failure(
-  message: string,
+  message: FeedbackCode,
   formData?: FormData,
   errors?: FormState["errors"],
 ): FormState {
@@ -49,5 +70,5 @@ export function parseForm<T extends z.ZodType>(schema: T, formData: FormData) {
   const result = schema.safeParse(Object.fromEntries(formData));
   if (result.success) return { data: result.data as z.output<T>, error: null };
   const errors = z.flattenError(result.error).fieldErrors as FormState["errors"];
-  return { data: null, error: failure("Check the highlighted fields.", formData, errors) };
+  return { data: null, error: failure("checkFields", formData, errors) };
 }

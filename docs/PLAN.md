@@ -54,5 +54,13 @@ server-side validation of all input, escaped search patterns, secrets in `.env.l
 Unit tests for money math, type check, lint, production build, and a browser pass against a
 separate `*_demo` database seeded with the reference data.
 
-## 8. Later (not in this version)
+## 8. Languages (English and Bengali)
+- `next-intl` with locale-prefixed routes (`/en`, `/bn`); `app/[locale]` is the root layout and the locale comes from `next/root-params`.
+- Server actions and validation return codes (`feedback.*`, `validation.*`); the UI translates them.
+- The activity log stores structured data (code plus values), so each reader sees it in their own language.
+- `lib/format.ts` formats numbers and dates per locale; Bengali uses full month names and Bengali digits.
+- `proxy.ts` negotiates the locale first, then applies the sign-in check.
+- Fonts: Inter plus Noto Sans Bengali, fetched by the browser only when Bengali text appears.
+
+## 9. Later (not in this version)
 Password change screen, CSV export, more than two admins, backups.

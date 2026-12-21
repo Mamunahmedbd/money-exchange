@@ -56,9 +56,28 @@ export interface RateDoc {
   updatedAt: Date;
 }
 
+export type ActivityCode =
+  | "transactionCreated"
+  | "transactionUpdated"
+  | "transactionDeleted"
+  | "entryCreated"
+  | "entryUpdated"
+  | "entryDeleted"
+  | "rateUpdated";
+
+/** Facts about an event. Text is built from these at render time, in the reader's language. */
+export interface ActivityData {
+  kind?: TransactionType | EntryKind;
+  amountMinor?: number;
+  currency?: Currency;
+  name?: string;
+  rate?: number;
+}
+
 export interface ActivityDoc {
   _id: ObjectId;
   actorId: ObjectId;
-  message: string;
+  code: ActivityCode;
+  data: ActivityData;
   at: Date;
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { Pencil } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { DeleteButton } from "@/components/ui/delete-button";
 import { Modal } from "@/components/ui/modal";
 import type { Admin } from "@/features/auth/queries";
@@ -9,6 +10,7 @@ import type { TransactionRow } from "../queries";
 import { TransactionForm } from "./transaction-form";
 
 export function RowActions({ row, admins }: { row: TransactionRow; admins: Admin[] }) {
+  const t = useTranslations("transactions");
   const defaults = {
     id: row.id,
     date: row.date,
@@ -22,22 +24,16 @@ export function RowActions({ row, admins }: { row: TransactionRow; admins: Admin
   return (
     <div className="flex gap-1">
       <Modal
-        title="Edit transaction"
+        title={t("editTitle")}
         trigger={<Pencil className="size-4" />}
-        triggerLabel="Edit transaction"
+        triggerLabel={t("editLabel")}
         triggerClassName="cursor-pointer rounded-md p-1.5 text-muted hover:bg-white/10 hover:text-white"
       >
         {(close) => (
-          <TransactionForm
-            action={updateTransaction}
-            admins={admins}
-            defaults={defaults}
-            submitLabel="Save changes"
-            onSuccess={close}
-          />
+          <TransactionForm action={updateTransaction} admins={admins} defaults={defaults} mode="save" onSuccess={close} />
         )}
       </Modal>
-      <DeleteButton action={deleteTransaction} id={row.id} subject="this transaction" />
+      <DeleteButton action={deleteTransaction} id={row.id} label={t("deleteLabel")} message={t("deleteConfirm")} />
     </div>
   );
 }

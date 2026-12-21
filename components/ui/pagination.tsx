@@ -1,5 +1,7 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import { getFormatters } from "@/i18n/formatters";
+import { Link } from "@/i18n/navigation";
 
 interface PaginationProps {
   page: number;
@@ -10,7 +12,9 @@ interface PaginationProps {
 
 const base = "grid size-8 place-items-center rounded-md text-sm font-semibold";
 
-export function Pagination({ page, pageCount, pathname, params = {} }: PaginationProps) {
+export async function Pagination({ page, pageCount, pathname, params = {} }: PaginationProps) {
+  const [t, format] = await Promise.all([getTranslations("pagination"), getFormatters()]);
+
   const href = (target: number) => {
     const query = Object.fromEntries(Object.entries(params).filter(([, value]) => value));
     return { pathname, query: { ...query, page: String(target) } };
@@ -31,20 +35,21 @@ export function Pagination({ page, pageCount, pathname, params = {} }: Paginatio
     );
 
   return (
-    <nav aria-label="Pagination" className="flex gap-2">
+    <nav aria-label={t("label")} className="flex gap-2">
       {pages.map((number) => (
         <Link
           key={number}
           href={href(number)}
           scroll={false}
+          aria-label={t("page", { page: format.integer(number) })}
           aria-current={number === page ? "page" : undefined}
           className={`${base} ${number === page ? "bg-brand" : "bg-white/5 hover:bg-white/10"}`}
         >
-          {number}
+          {format.integer(number)}
         </Link>
       ))}
-      {arrow(page - 1, "Previous page", <ChevronLeft className="size-4" />)}
-      {arrow(page + 1, "Next page", <ChevronRight className="size-4" />)}
+      {arrow(page - 1, t("previous"), <ChevronLeft className="size-4 rtl:rotate-180" />)}
+      {arrow(page + 1, t("next"), <ChevronRight className="size-4 rtl:rotate-180" />)}
     </nav>
   );
 }

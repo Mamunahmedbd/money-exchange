@@ -6,15 +6,21 @@ import { z } from "zod";
 import { logActivity } from "@/features/activity/log";
 import { requireUser } from "@/features/auth/session";
 import { collections } from "@/lib/db/client";
+import { parseRate } from "@/lib/money";
 import { parseForm, success, type FormState } from "@/lib/form";
 
 const rateSchema = z.object({
   rate: z
     .string()
     .trim()
-    .regex(/^\d+(\.\d{1,4})?$/, "Enter a number with up to 4 decimals")
-    .transform(Number)
-    .pipe(z.number().positive("Rate must be above zero").max(10_000, "Rate is too large")),
+    .transform((value, ctx) => {
+      const rate = parseRate(value);
+      if (rate === null) {
+        ctx.addIssue({ code: "custom", message: "rateInvalid" });
+        return z.NEVER;
+      }
+      return rate;
+    }),
 });
 
 export async function updateRate(_: FormState, formData: FormData): Promise<FormState> {
@@ -28,8 +34,8 @@ export async function updateRate(_: FormState, formData: FormData): Promise<Form
     updatedById: new ObjectId(user.id),
     updatedAt: new Date(),
   });
-  await logActivity(user.id, `Set the rate to 1 RMB = ${data.rate} BDT`);
+  await logActivity(user.id, "rateUpdated", { rate: data.rate });
 
   revalidatePath("/", "layout");
-  return success("Rate updated.");
+  return success("rateUpdated");
 }

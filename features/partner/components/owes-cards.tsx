@@ -1,5 +1,7 @@
 import { User, Users } from "lucide-react";
-import { formatMoney } from "@/lib/money";
+import { getTranslations } from "next-intl/server";
+import { getFormatters } from "@/i18n/formatters";
+import type { Formatters } from "@/lib/format";
 import { getPartnerBalances, type PartnerBalance } from "../queries";
 
 const tones = [
@@ -18,17 +20,33 @@ const tones = [
 ];
 
 export async function OwesCards() {
-  const admins = await getPartnerBalances();
+  const [admins, t, format] = await Promise.all([
+    getPartnerBalances(),
+    getTranslations("owes"),
+    getFormatters(),
+  ]);
+
   return (
-    <div className="grid gap-4 md:grid-cols-2 xl:gap-6">
+    <div className="grid grid-cols-[repeat(auto-fit,minmax(18rem,1fr))] gap-4 xl:gap-6">
       {admins.map((admin, index) => (
-        <OwesCard key={admin.id} admin={admin} tone={tones[index % tones.length]} />
+        <OwesCard
+          key={admin.id}
+          admin={admin}
+          tone={tones[index % tones.length]}
+          title={t("title", { name: admin.name })}
+          money={format.money}
+        />
       ))}
     </div>
   );
 }
 
-function OwesCard({ admin, tone }: { admin: PartnerBalance; tone: (typeof tones)[number] }) {
+function OwesCard({ admin, tone, title, money }: {
+  admin: PartnerBalance;
+  tone: (typeof tones)[number];
+  title: string;
+  money: Formatters["money"];
+}) {
   const owed = admin.balances.filter((balance) => balance.amountMinor !== 0);
   const shown = owed.length ? owed : admin.balances.slice(0, 1);
   const Icon = tone.icon;
@@ -39,10 +57,10 @@ function OwesCard({ admin, tone }: { admin: PartnerBalance; tone: (typeof tones)
         <Icon className="size-11" fill="currentColor" />
       </span>
       <div>
-        <h2 className="font-semibold text-indigo-100">{admin.name} Owes</h2>
+        <h2 className="font-semibold text-indigo-100">{title}</h2>
         <p className={`flex flex-wrap gap-x-6 text-4xl font-bold ${tone.value}`}>
           {shown.map((balance) => (
-            <span key={balance.currency}>{formatMoney(balance.amountMinor, balance.currency)}</span>
+            <span key={balance.currency}>{money(balance.amountMinor, balance.currency)}</span>
           ))}
         </p>
       </div>

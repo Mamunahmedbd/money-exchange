@@ -1,0 +1,189 @@
+{
+  "meta": {
+    "appName": "Money Exchange",
+    "tagline": "Ledger System",
+    "description": "RMB / BDT exchange ledger"
+  },
+  "common": {
+    "cancel": "Cancel",
+    "close": "Close",
+    "delete": "Delete",
+    "edit": "Edit",
+    "saving": "Saving…",
+    "loading": "Loading",
+    "none": "–"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "addTransaction": "Add Transaction",
+    "partnerAccount": "Partner Account",
+    "history": "History",
+    "admins": "Admins:",
+    "signOut": "Sign out",
+    "language": "Language"
+  },
+  "auth": {
+    "signInTitle": "Sign in",
+    "username": "Username",
+    "password": "Password",
+    "signIn": "Sign in"
+  },
+  "rate": {
+    "title": "Today's Exchange Rate",
+    "fresh": "Daily Update",
+    "stale": "Not updated today",
+    "equationStart": "1 RMB =",
+    "equationEnd": "BDT",
+    "updatedBy": "Last Updated By:",
+    "updatedAt": "Last Updated:",
+    "editTitle": "Update exchange rate",
+    "field": "BDT for 1 RMB",
+    "save": "Save rate"
+  },
+  "summary": {
+    "totalRmb": "Total RMB",
+    "totalBdt": "Total BDT",
+    "totalTransactions": "Total Transactions"
+  },
+  "owes": {
+    "title": "{name} Owes"
+  },
+  "dashboard": {
+    "historyTitle": "Transaction History",
+    "add": "Add Transaction"
+  },
+  "types": {
+    "payment": "Payment",
+    "receive": "Receive"
+  },
+  "kinds": {
+    "due": "Due",
+    "settlement": "Settlement"
+  },
+  "transactions": {
+    "columns": {
+      "index": "#",
+      "date": "Date",
+      "type": "Type",
+      "amount": "Amount",
+      "paidBy": "Paid By",
+      "note": "Note",
+      "createdBy": "Created By",
+      "editedBy": "Edited By",
+      "lastEdited": "Last Edited",
+      "actions": "Actions"
+    },
+    "empty": "No transactions found.",
+    "showing": "Showing {from} – {to} of {total} transactions",
+    "addTitle": "Add Transaction",
+    "editTitle": "Edit transaction",
+    "editLabel": "Edit transaction",
+    "deleteLabel": "Delete transaction",
+    "deleteConfirm": "Delete this transaction? It is removed from the ledger and totals.",
+    "form": {
+      "date": "Date",
+      "type": "Type",
+      "paymentOption": "Payment (money out)",
+      "receiveOption": "Receive (money in)",
+      "amount": "Amount",
+      "currency": "Currency",
+      "paidBy": "Paid By",
+      "note": "Note",
+      "submitAdd": "Add transaction",
+      "submitSave": "Save changes"
+    }
+  },
+  "partner": {
+    "addTitle": "Add partner entry",
+    "entriesTitle": "Partner entries",
+    "empty": "No partner entries yet.",
+    "editTitle": "Edit entry",
+    "editLabel": "Edit entry",
+    "deleteLabel": "Delete entry",
+    "deleteConfirm": "Delete this entry? It is removed from the partner account.",
+    "columns": {
+      "date": "Date",
+      "type": "Type",
+      "whoOwes": "Who owes",
+      "amount": "Amount",
+      "note": "Note",
+      "createdBy": "Created By",
+      "actions": "Actions"
+    },
+    "form": {
+      "kind": "Entry type",
+      "dueOption": "Due (adds to what is owed)",
+      "settlementOption": "Settlement (pays it back)",
+      "whoOwes": "Who owes",
+      "amount": "Amount",
+      "currency": "Currency",
+      "date": "Date",
+      "note": "Note",
+      "submitAdd": "Add entry",
+      "submitSave": "Save changes"
+    }
+  },
+  "history": {
+    "title": "Transactions",
+    "searchLabel": "Search notes",
+    "searchPlaceholder": "Search notes",
+    "typeLabel": "Type",
+    "currencyLabel": "Currency",
+    "allTypes": "All types",
+    "allCurrencies": "All currencies",
+    "filter": "Filter",
+    "activityTitle": "Activity log",
+    "activityEmpty": "No activity yet.",
+    "ratesTitle": "Rate history",
+    "ratesEmpty": "No rate set yet.",
+    "rateValue": "{rate} BDT"
+  },
+  "activity": {
+    "transactionCreated": "Added {kind, select, payment {a payment} receive {a receipt} other {a transaction}} of {amount}",
+    "transactionUpdated": "Edited {kind, select, payment {a payment} receive {a receipt} other {a transaction}} of {amount}",
+    "transactionDeleted": "Deleted {kind, select, payment {a payment} receive {a receipt} other {a transaction}} of {amount}",
+    "entryCreated": "Added {kind, select, due {a due} settlement {a settlement} other {an entry}} of {amount} for {name}",
+    "entryUpdated": "Edited {kind, select, due {a due} settlement {a settlement} other {an entry}} of {amount} for {name}",
+    "entryDeleted": "Deleted {kind, select, due {a due} settlement {a settlement} other {an entry}} of {amount}",
+    "rateUpdated": "Set the rate to 1 RMB = {rate} BDT"
+  },
+  "pagination": {
+    "label": "Pagination",
+    "previous": "Previous page",
+    "next": "Next page",
+    "page": "Page {page}"
+  },
+  "feedback": {
+    "checkFields": "Check the highlighted fields.",
+    "unknownRecord": "That record could not be found.",
+    "recordMissing": "This record no longer exists.",
+    "invalidAdmin": "Choose a valid admin.",
+    "transactionAdded": "Transaction added.",
+    "transactionUpdated": "Transaction updated.",
+    "transactionDeleted": "Transaction deleted.",
+    "entryAdded": "Entry added.",
+    "entryUpdated": "Entry updated.",
+    "entryDeleted": "Entry deleted.",
+    "rateUpdated": "Rate updated.",
+    "enterCredentials": "Enter your username and password.",
+    "wrongCredentials": "Wrong username or password.",
+    "tooManyAttempts": "Too many attempts. Try again later."
+  },
+  "validation": {
+    "invalid": "This value is not valid.",
+    "dateInvalid": "Choose a valid date.",
+    "currencyInvalid": "Choose a currency.",
+    "typeInvalid": "Choose a type.",
+    "selectionInvalid": "Choose a valid option.",
+    "amountInvalid": "Enter a positive amount (up to 2 decimals).",
+    "noteTooLong": "Keep the note under 200 characters.",
+    "rateInvalid": "Enter a rate above zero with up to 4 decimals."
+  },
+  "errors": {
+    "title": "Something went wrong",
+    "body": "Check that MongoDB is running, then try again.",
+    "retry": "Try again",
+    "notFoundTitle": "Page not found",
+    "notFoundBack": "Back to the dashboard"
+  }
+}

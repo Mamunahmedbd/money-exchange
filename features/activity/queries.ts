@@ -10,7 +10,8 @@ export async function getRecentActivity(limit = 15) {
   return rows.map((row) => ({
     id: row._id.toHexString(),
     actor: nameOf(row.actorId),
-    message: row.message,
+    code: row.code,
+    data: row.data,
     at: row.at,
   }));
 }

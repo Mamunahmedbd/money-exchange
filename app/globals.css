@@ -9,7 +9,7 @@
   --color-brand-light: #8b5cf6;
   --color-gain: #22e584;
   --color-loss: #ff4d6d;
-  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-sans: var(--font-inter), var(--font-bengali), system-ui, sans-serif;
 }
 
 body {

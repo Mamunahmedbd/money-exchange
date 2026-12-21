@@ -1,32 +1,39 @@
+import { getTranslations } from "next-intl/server";
 import type { Admin } from "@/features/auth/queries";
-import { formatDay } from "@/lib/dates";
-import { formatMoney } from "@/lib/money";
+import { getFormatters } from "@/i18n/formatters";
 import { getPartnerEntries } from "../queries";
 import { EntryActions } from "./entry-actions";
 
-export async function EntryTable({ admins }: { admins: Admin[] }) {
-  const rows = await getPartnerEntries();
+const columns = ["date", "type", "whoOwes", "amount", "note", "createdBy", "actions"] as const;
 
-  if (!rows.length) return <p className="px-7 py-10 text-center text-sm text-muted">No partner entries yet.</p>;
+export async function EntryTable({ admins }: { admins: Admin[] }) {
+  const [rows, t, kinds, format] = await Promise.all([
+    getPartnerEntries(),
+    getTranslations("partner"),
+    getTranslations("kinds"),
+    getFormatters(),
+  ]);
+
+  if (!rows.length) return <p className="px-7 py-10 text-center text-sm text-muted">{t("empty")}</p>;
 
   return (
     <div className="overflow-x-auto">
       <table className="table">
         <thead>
           <tr>
-            {["Date", "Type", "Who owes", "Amount", "Note", "Created By", "Actions"].map((column) => (
-              <th key={column}>{column}</th>
+            {columns.map((column) => (
+              <th key={column}>{t(`columns.${column}`)}</th>
             ))}
           </tr>
         </thead>
         <tbody>
           {rows.map((row) => (
             <tr key={row.id}>
-              <td>{formatDay(row.date)}</td>
-              <td className="capitalize">{row.kind}</td>
+              <td>{format.day(row.date)}</td>
+              <td>{kinds(row.kind)}</td>
               <td>{row.debtor}</td>
               <td className={`font-bold ${row.kind === "due" ? "!text-loss" : "!text-gain"}`}>
-                {row.kind === "due" ? "+" : "-"} {formatMoney(row.amountMinor, row.currency)}
+                {row.kind === "due" ? "+" : "-"} {format.money(row.amountMinor, row.currency)}
               </td>
               <td className="max-w-60 truncate" title={row.note}>
                 {row.note || "–"}

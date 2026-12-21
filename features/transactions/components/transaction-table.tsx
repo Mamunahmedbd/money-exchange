@@ -1,7 +1,7 @@
+import { getTranslations } from "next-intl/server";
 import { Pagination } from "@/components/ui/pagination";
 import type { Admin } from "@/features/auth/queries";
-import { formatDay, formatShortDateTime } from "@/lib/dates";
-import { formatMoney } from "@/lib/money";
+import { getFormatters } from "@/i18n/formatters";
 import type { getTransactions } from "../queries";
 import { RowActions } from "./row-actions";
 
@@ -13,12 +13,27 @@ interface TransactionTableProps {
   admins?: Admin[];
 }
 
-const columns = ["#", "Date", "Type", "Amount", "Paid By", "Note", "Created By", "Edited By", "Last Edited"];
+const columns = [
+  "index",
+  "date",
+  "type",
+  "amount",
+  "paidBy",
+  "note",
+  "createdBy",
+  "editedBy",
+  "lastEdited",
+] as const;
 
-export function TransactionTable({ result, pathname, params, admins }: TransactionTableProps) {
+export async function TransactionTable({ result, pathname, params, admins }: TransactionTableProps) {
+  const [t, types, format] = await Promise.all([
+    getTranslations("transactions"),
+    getTranslations("types"),
+    getFormatters(),
+  ]);
   const { rows, total, offset, page, pageCount } = result;
 
-  if (!total) return <p className="px-7 py-10 text-center text-sm text-muted">No transactions found.</p>;
+  if (!total) return <p className="px-7 py-10 text-center text-sm text-muted">{t("empty")}</p>;
 
   return (
     <>
@@ -27,9 +42,9 @@ export function TransactionTable({ result, pathname, params, admins }: Transacti
           <thead>
             <tr>
               {columns.map((column) => (
-                <th key={column}>{column}</th>
+                <th key={column}>{t(`columns.${column}`)}</th>
               ))}
-              {admins && <th>Actions</th>}
+              {admins && <th>{t("columns.actions")}</th>}
             </tr>
           </thead>
           <tbody>
@@ -37,21 +52,21 @@ export function TransactionTable({ result, pathname, params, admins }: Transacti
               const incoming = row.type === "receive";
               return (
                 <tr key={row.id}>
-                  <td>{offset + index + 1}</td>
-                  <td>{formatDay(row.date)}</td>
+                  <td>{format.integer(offset + index + 1)}</td>
+                  <td>{format.day(row.date)}</td>
                   <td>
                     <span
-                      className={`inline-block w-20 rounded-full border py-0.5 text-center text-xs font-semibold capitalize ${
+                      className={`inline-block min-w-20 rounded-full border px-3 py-0.5 text-center text-xs font-semibold ${
                         incoming
                           ? "border-emerald-600 bg-emerald-900/60 text-emerald-200"
                           : "border-rose-700 bg-rose-950/70 text-rose-200"
                       }`}
                     >
-                      {row.type}
+                      {types(row.type)}
                     </span>
                   </td>
                   <td className={`font-bold ${incoming ? "!text-gain" : "!text-loss"}`}>
-                    {incoming ? "+" : "-"} {formatMoney(row.amountMinor, row.currency)}
+                    {incoming ? "+" : "-"} {format.money(row.amountMinor, row.currency)}
                   </td>
                   <td>{row.paidBy}</td>
                   <td className="max-w-60 truncate" title={row.note}>
@@ -59,7 +74,7 @@ export function TransactionTable({ result, pathname, params, admins }: Transacti
                   </td>
                   <td>{row.createdBy}</td>
                   <td>{row.editedBy}</td>
-                  <td>{formatShortDateTime(row.updatedAt)}</td>
+                  <td>{format.shortDateTime(row.updatedAt)}</td>
                   {admins && (
                     <td>
                       <RowActions row={row} admins={admins} />
@@ -73,7 +88,11 @@ export function TransactionTable({ result, pathname, params, admins }: Transacti
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line/60 px-7 py-3">
         <p className="text-sm text-muted">
-          Showing {offset + 1} – {offset + rows.length} of {total} transactions
+          {t("showing", {
+            from: format.integer(offset + 1),
+            to: format.integer(offset + rows.length),
+            total: format.integer(total),
+          })}
         </p>
         <Pagination page={page} pageCount={pageCount} pathname={pathname} params={params} />
       </div>

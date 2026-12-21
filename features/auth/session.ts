@@ -3,8 +3,9 @@ import { createHash, randomBytes } from "node:crypto";
 import type { ObjectId } from "mongodb";
 import { io } from "next/cache";
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
+import { getLocale } from "next-intl/server";
 import { cache } from "react";
+import { redirect } from "@/i18n/navigation";
 import { collections } from "@/lib/db/client";
 import { SESSION_COOKIE, SESSION_DAYS } from "./constants";
 
@@ -50,5 +51,6 @@ export const getCurrentUser = cache(async () => {
 });
 
 export async function requireUser() {
-  return (await getCurrentUser()) ?? redirect("/login");
+  const user = await getCurrentUser();
+  return user ?? redirect({ href: "/login", locale: await getLocale() });
 }

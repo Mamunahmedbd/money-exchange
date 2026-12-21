@@ -6,7 +6,6 @@ import { logActivity } from "@/features/activity/log";
 import { requireUser } from "@/features/auth/session";
 import { collections } from "@/lib/db/client";
 import { failure, objectId, parseForm, success, type FormState } from "@/lib/form";
-import { formatMoney } from "@/lib/money";
 import { partnerEntrySchema } from "./schema";
 
 /** Creates an entry, or updates it when the form carries an id. */
@@ -17,11 +16,11 @@ export async function savePartnerEntry(_: FormState, formData: FormData): Promis
 
   const rawId = formData.get("id");
   const id = rawId === null ? null : objectId.safeParse(rawId);
-  if (id && !id.success) return failure("Unknown entry.");
+  if (id && !id.success) return failure("unknownRecord");
 
   const debtorId = new ObjectId(data.debtorId);
   const debtor = await (await collections.users()).findOne({ _id: debtorId });
-  if (!debtor) return failure("Choose a valid admin.", formData);
+  if (!debtor) return failure("invalidAdmin", formData);
 
   const { amount, ...rest } = data;
   const fields = { ...rest, amountMinor: amount, debtorId };
@@ -33,7 +32,7 @@ export async function savePartnerEntry(_: FormState, formData: FormData): Promis
       { _id: new ObjectId(id.data), deletedAt: null },
       { $set: { ...fields, updatedById: new ObjectId(user.id), updatedAt: now } },
     );
-    if (!result.matchedCount) return failure("This entry no longer exists.");
+    if (!result.matchedCount) return failure("recordMissing");
   } else {
     await entries.insertOne({
       _id: new ObjectId(),
@@ -45,27 +44,33 @@ export async function savePartnerEntry(_: FormState, formData: FormData): Promis
     });
   }
 
-  await logActivity(
-    user.id,
-    `${id ? "Edited" : "Added"} ${data.kind} of ${formatMoney(amount, data.currency)} for ${debtor.name}`,
-  );
+  await logActivity(user.id, id ? "entryUpdated" : "entryCreated", {
+    kind: data.kind,
+    amountMinor: amount,
+    currency: data.currency,
+    name: debtor.name,
+  });
   revalidatePath("/", "layout");
-  return success(id ? "Entry updated." : "Entry added.");
+  return success(id ? "entryUpdated" : "entryAdded");
 }
 
 export async function deletePartnerEntry(_: FormState, formData: FormData): Promise<FormState> {
   const user = await requireUser();
   const id = objectId.safeParse(formData.get("id"));
-  if (!id.success) return failure("Unknown entry.");
+  if (!id.success) return failure("unknownRecord");
 
   const now = new Date();
   const removed = await (await collections.partnerEntries()).findOneAndUpdate(
     { _id: new ObjectId(id.data), deletedAt: null },
     { $set: { deletedAt: now, updatedAt: now, updatedById: new ObjectId(user.id) } },
   );
-  if (!removed) return failure("This entry no longer exists.");
-  await logActivity(user.id, `Deleted ${removed.kind} of ${formatMoney(removed.amountMinor, removed.currency)}`);
+  if (!removed) return failure("recordMissing");
+  await logActivity(user.id, "entryDeleted", {
+    kind: removed.kind,
+    amountMinor: removed.amountMinor,
+    currency: removed.currency,
+  });
 
   revalidatePath("/", "layout");
-  return success("Entry deleted.");
+  return success("entryDeleted");
 }

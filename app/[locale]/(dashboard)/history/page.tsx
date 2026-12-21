@@ -1,22 +1,27 @@
 import { Search } from "lucide-react";
 import type { Metadata } from "next";
 import Form from "next/form";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { PageSkeleton } from "@/components/ui/page-skeleton";
-import { getRecentActivity } from "@/features/activity/queries";
+import { ActivityList } from "@/features/activity/components/activity-list";
 import { getAdmins } from "@/features/auth/queries";
 import { requireUser } from "@/features/auth/session";
 import { getRates } from "@/features/rate/queries";
 import { TransactionTable } from "@/features/transactions/components/transaction-table";
 import { getTransactions } from "@/features/transactions/queries";
-import { formatDateTime } from "@/lib/dates";
+import { getFormatters } from "@/i18n/formatters";
+import { getPathname } from "@/i18n/navigation";
 import { CURRENCIES } from "@/lib/money";
 
-export const metadata: Metadata = { title: "History" };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("nav");
+  return { title: t("history") };
+}
 
 const PAGE_SIZE = 10;
 
-export default function HistoryPage({ searchParams }: PageProps<"/history">) {
+export default function HistoryPage({ searchParams }: PageProps<"/[locale]/history">) {
   return (
     <Suspense fallback={<PageSkeleton />}>
       <HistoryContent searchParams={searchParams} />
@@ -24,7 +29,7 @@ export default function HistoryPage({ searchParams }: PageProps<"/history">) {
   );
 }
 
-async function HistoryContent({ searchParams }: Pick<PageProps<"/history">, "searchParams">) {
+async function HistoryContent({ searchParams }: Pick<PageProps<"/[locale]/history">, "searchParams">) {
   await requireUser();
   const query = await searchParams;
   const text = (key: string) => (typeof query[key] === "string" ? query[key] : "");
@@ -34,33 +39,46 @@ async function HistoryContent({ searchParams }: Pick<PageProps<"/history">, "sea
   const currency = CURRENCIES.find((value) => value === text("currency"));
   const search = text("q").trim().slice(0, 100);
 
-  const [result, admins, activity, rates] = await Promise.all([
+  const [result, admins, rates, t, types, format, locale] = await Promise.all([
     getTransactions({ page: Number(text("page")) || 1, pageSize: PAGE_SIZE, type, currency, search }),
     getAdmins(),
-    getRecentActivity(),
     getRates(10),
+    getTranslations("history"),
+    getTranslations("types"),
+    getFormatters(),
+    getLocale(),
   ]);
 
   return (
     <div className="space-y-6">
       <section className="panel overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-4 px-7 py-4">
-          <h1 className="text-xl font-bold">Transactions</h1>
-          <Form action="/history" key={`${type}-${currency}-${search}`} className="flex flex-wrap gap-2">
-            <input name="q" aria-label="Search notes" placeholder="Search notes" defaultValue={search} className="input !w-48" />
-            <select name="type" aria-label="Type" defaultValue={type ?? ""} className="input !w-auto">
-              <option value="">All types</option>
-              <option value="payment">Payment</option>
-              <option value="receive">Receive</option>
+          <h1 className="text-xl font-bold">{t("title")}</h1>
+          <Form
+            action={getPathname({ href: "/history", locale })}
+            key={`${type}-${currency}-${search}`}
+            className="flex flex-wrap gap-2"
+          >
+            <input
+              name="q"
+              aria-label={t("searchLabel")}
+              placeholder={t("searchPlaceholder")}
+              defaultValue={search}
+              className="input !w-48"
+            />
+            <select name="type" aria-label={t("typeLabel")} defaultValue={type ?? ""} className="input !w-auto">
+              <option value="">{t("allTypes")}</option>
+              <option value="payment">{types("payment")}</option>
+              <option value="receive">{types("receive")}</option>
             </select>
-            <select name="currency" aria-label="Currency" defaultValue={currency ?? ""} className="input !w-auto">
-              <option value="">All currencies</option>
+            <select name="currency" aria-label={t("currencyLabel")} defaultValue={currency ?? ""} className="input !w-auto">
+              <option value="">{t("allCurrencies")}</option>
               {CURRENCIES.map((value) => (
                 <option key={value}>{value}</option>
               ))}
             </select>
             <button type="submit" className="btn btn-primary">
-              <Search className="size-4" /> Filter
+              <Search className="size-4" /> {t("filter")}
             </button>
           </Form>
         </div>
@@ -74,31 +92,21 @@ async function HistoryContent({ searchParams }: Pick<PageProps<"/history">, "sea
 
       <div className="grid gap-6 xl:grid-cols-[2fr_1fr]">
         <section className="panel p-6">
-          <h2 className="mb-4 text-lg font-bold">Activity log</h2>
-          <ul className="space-y-3 text-sm">
-            {activity.map((item) => (
-              <li key={item.id} className="flex flex-wrap justify-between gap-2 border-b border-line/60 pb-3">
-                <span>
-                  <strong>{item.actor}</strong> · {item.message}
-                </span>
-                <time className="text-muted">{formatDateTime(item.at)}</time>
-              </li>
-            ))}
-            {!activity.length && <li className="text-muted">No activity yet.</li>}
-          </ul>
+          <h2 className="mb-4 text-lg font-bold">{t("activityTitle")}</h2>
+          <ActivityList />
         </section>
         <section className="panel p-6">
-          <h2 className="mb-4 text-lg font-bold">Rate history</h2>
+          <h2 className="mb-4 text-lg font-bold">{t("ratesTitle")}</h2>
           <ul className="space-y-3 text-sm">
             {rates.map((rate) => (
               <li key={rate.id} className="border-b border-line/60 pb-3">
-                <p className="font-bold">{rate.rate.toFixed(2)} BDT</p>
+                <p className="font-bold">{t("rateValue", { rate: format.rate(rate.rate) })}</p>
                 <p className="text-muted">
-                  {rate.updatedBy} · {formatDateTime(rate.updatedAt)}
+                  {rate.updatedBy} · {format.dateTime(rate.updatedAt)}
                 </p>
               </li>
             ))}
-            {!rates.length && <li className="text-muted">No rate set yet.</li>}
+            {!rates.length && <li className="text-muted">{t("ratesEmpty")}</li>}
           </ul>
         </section>
       </div>

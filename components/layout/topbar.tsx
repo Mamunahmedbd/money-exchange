@@ -1,16 +1,22 @@
 import { CalendarDays, ChevronDown, CircleUserRound, LogOut } from "lucide-react";
+import { getTranslations } from "next-intl/server";
+import { Suspense } from "react";
 import { logout } from "@/features/auth/actions";
 import { requireUser } from "@/features/auth/session";
-import { formatDate } from "@/lib/dates";
+import { getFormatters } from "@/i18n/formatters";
+import { LanguageSwitcher } from "./language-switcher";
 
 export async function Topbar() {
-  const user = await requireUser();
+  const [user, format, t] = await Promise.all([requireUser(), getFormatters(), getTranslations("nav")]);
 
   return (
     <>
+      <Suspense>
+        <LanguageSwitcher />
+      </Suspense>
       <p className="flex items-center gap-3">
         <CalendarDays className="size-6" />
-        {formatDate(new Date())}
+        {format.date(new Date())}
       </p>
       <span className="h-8 w-px bg-line" />
       <details className="relative">
@@ -19,9 +25,9 @@ export async function Topbar() {
           {user.name}
           <ChevronDown className="size-4" />
         </summary>
-        <form action={logout} className="panel absolute right-0 z-10 mt-2 w-40 p-1">
+        <form action={logout} className="panel absolute end-0 z-10 mt-2 w-40 p-1">
           <button className="btn w-full justify-start hover:bg-white/10">
-            <LogOut className="size-4" /> Sign out
+            <LogOut className="size-4" /> {t("signOut")}
           </button>
         </form>
       </details>

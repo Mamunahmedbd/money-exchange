@@ -1,0 +1,189 @@
+{
+  "meta": {
+    "appName": "মানি এক্সচেঞ্জ",
+    "tagline": "খাতা ব্যবস্থা",
+    "description": "RMB / BDT বিনিময়ের হিসাবখাতা"
+  },
+  "common": {
+    "cancel": "বাতিল",
+    "close": "বন্ধ করুন",
+    "delete": "মুছুন",
+    "edit": "সম্পাদনা",
+    "saving": "সংরক্ষণ হচ্ছে…",
+    "loading": "লোড হচ্ছে",
+    "none": "–"
+  },
+  "nav": {
+    "dashboard": "ড্যাশবোর্ড",
+    "addTransaction": "লেনদেন যোগ করুন",
+    "partnerAccount": "পার্টনার অ্যাকাউন্ট",
+    "history": "ইতিহাস",
+    "admins": "অ্যাডমিন:",
+    "signOut": "সাইন আউট",
+    "language": "ভাষা"
+  },
+  "auth": {
+    "signInTitle": "সাইন ইন",
+    "username": "ইউজারনেম",
+    "password": "পাসওয়ার্ড",
+    "signIn": "সাইন ইন"
+  },
+  "rate": {
+    "title": "আজকের বিনিময় হার",
+    "fresh": "দৈনিক আপডেট",
+    "stale": "আজ হালনাগাদ হয়নি",
+    "equationStart": "১ RMB =",
+    "equationEnd": "BDT",
+    "updatedBy": "সর্বশেষ আপডেট করেছেন:",
+    "updatedAt": "সর্বশেষ আপডেট:",
+    "editTitle": "বিনিময় হার হালনাগাদ করুন",
+    "field": "১ RMB এর বিপরীতে BDT",
+    "save": "হার সংরক্ষণ করুন"
+  },
+  "summary": {
+    "totalRmb": "মোট RMB",
+    "totalBdt": "মোট BDT",
+    "totalTransactions": "মোট লেনদেন"
+  },
+  "owes": {
+    "title": "{name}-এর দেনা"
+  },
+  "dashboard": {
+    "historyTitle": "লেনদেনের ইতিহাস",
+    "add": "লেনদেন যোগ করুন"
+  },
+  "types": {
+    "payment": "পরিশোধ",
+    "receive": "প্রাপ্তি"
+  },
+  "kinds": {
+    "due": "বকেয়া",
+    "settlement": "নিষ্পত্তি"
+  },
+  "transactions": {
+    "columns": {
+      "index": "#",
+      "date": "তারিখ",
+      "type": "ধরন",
+      "amount": "পরিমাণ",
+      "paidBy": "পরিশোধকারী",
+      "note": "নোট",
+      "createdBy": "তৈরি করেছেন",
+      "editedBy": "সম্পাদনা করেছেন",
+      "lastEdited": "সর্বশেষ সম্পাদনা",
+      "actions": "কার্যক্রম"
+    },
+    "empty": "কোনো লেনদেন পাওয়া যায়নি।",
+    "showing": "{total}টি লেনদেনের মধ্যে {from} – {to} দেখানো হচ্ছে",
+    "addTitle": "লেনদেন যোগ করুন",
+    "editTitle": "লেনদেন সম্পাদনা",
+    "editLabel": "লেনদেন সম্পাদনা করুন",
+    "deleteLabel": "লেনদেন মুছুন",
+    "deleteConfirm": "এই লেনদেনটি মুছবেন? এটি হিসাবখাতা ও মোট থেকে বাদ যাবে।",
+    "form": {
+      "date": "তারিখ",
+      "type": "ধরন",
+      "paymentOption": "পরিশোধ (টাকা বের হয়েছে)",
+      "receiveOption": "প্রাপ্তি (টাকা এসেছে)",
+      "amount": "পরিমাণ",
+      "currency": "মুদ্রা",
+      "paidBy": "পরিশোধকারী",
+      "note": "নোট",
+      "submitAdd": "লেনদেন যোগ করুন",
+      "submitSave": "পরিবর্তন সংরক্ষণ করুন"
+    }
+  },
+  "partner": {
+    "addTitle": "পার্টনার এন্ট্রি যোগ করুন",
+    "entriesTitle": "পার্টনার এন্ট্রি",
+    "empty": "এখনো কোনো পার্টনার এন্ট্রি নেই।",
+    "editTitle": "এন্ট্রি সম্পাদনা",
+    "editLabel": "এন্ট্রি সম্পাদনা করুন",
+    "deleteLabel": "এন্ট্রি মুছুন",
+    "deleteConfirm": "এই এন্ট্রিটি মুছবেন? এটি পার্টনার অ্যাকাউন্ট থেকে বাদ যাবে।",
+    "columns": {
+      "date": "তারিখ",
+      "type": "ধরন",
+      "whoOwes": "দেনাদার",
+      "amount": "পরিমাণ",
+      "note": "নোট",
+      "createdBy": "তৈরি করেছেন",
+      "actions": "কার্যক্রম"
+    },
+    "form": {
+      "kind": "এন্ট্রির ধরন",
+      "dueOption": "বকেয়া (দেনা বাড়ায়)",
+      "settlementOption": "নিষ্পত্তি (দেনা শোধ করে)",
+      "whoOwes": "দেনাদার",
+      "amount": "পরিমাণ",
+      "currency": "মুদ্রা",
+      "date": "তারিখ",
+      "note": "নোট",
+      "submitAdd": "এন্ট্রি যোগ করুন",
+      "submitSave": "পরিবর্তন সংরক্ষণ করুন"
+    }
+  },
+  "history": {
+    "title": "লেনদেন",
+    "searchLabel": "নোটে খুঁজুন",
+    "searchPlaceholder": "নোটে খুঁজুন",
+    "typeLabel": "ধরন",
+    "currencyLabel": "মুদ্রা",
+    "allTypes": "সব ধরন",
+    "allCurrencies": "সব মুদ্রা",
+    "filter": "ফিল্টার",
+    "activityTitle": "কার্যকলাপের লগ",
+    "activityEmpty": "এখনো কোনো কার্যকলাপ নেই।",
+    "ratesTitle": "হারের ইতিহাস",
+    "ratesEmpty": "এখনো কোনো হার নির্ধারণ করা হয়নি।",
+    "rateValue": "{rate} BDT"
+  },
+  "activity": {
+    "transactionCreated": "{amount} {kind, select, payment {পরিশোধ} receive {প্রাপ্তি} other {লেনদেন}} যোগ করেছেন",
+    "transactionUpdated": "{amount} {kind, select, payment {পরিশোধ} receive {প্রাপ্তি} other {লেনদেন}} সম্পাদনা করেছেন",
+    "transactionDeleted": "{amount} {kind, select, payment {পরিশোধ} receive {প্রাপ্তি} other {লেনদেন}} মুছেছেন",
+    "entryCreated": "{name}-এর জন্য {amount} {kind, select, due {বকেয়া} settlement {নিষ্পত্তি} other {এন্ট্রি}} যোগ করেছেন",
+    "entryUpdated": "{name}-এর জন্য {amount} {kind, select, due {বকেয়া} settlement {নিষ্পত্তি} other {এন্ট্রি}} সম্পাদনা করেছেন",
+    "entryDeleted": "{amount} {kind, select, due {বকেয়া} settlement {নিষ্পত্তি} other {এন্ট্রি}} মুছেছেন",
+    "rateUpdated": "হার নির্ধারণ করেছেন ১ RMB = {rate} BDT"
+  },
+  "pagination": {
+    "label": "পৃষ্ঠা নেভিগেশন",
+    "previous": "আগের পৃষ্ঠা",
+    "next": "পরের পৃষ্ঠা",
+    "page": "পৃষ্ঠা {page}"
+  },
+  "feedback": {
+    "checkFields": "চিহ্নিত ঘরগুলো দেখুন।",
+    "unknownRecord": "রেকর্ডটি খুঁজে পাওয়া যায়নি।",
+    "recordMissing": "এই রেকর্ডটি আর নেই।",
+    "invalidAdmin": "একজন সঠিক অ্যাডমিন বেছে নিন।",
+    "transactionAdded": "লেনদেন যোগ হয়েছে।",
+    "transactionUpdated": "লেনদেন হালনাগাদ হয়েছে।",
+    "transactionDeleted": "লেনদেন মুছে ফেলা হয়েছে।",
+    "entryAdded": "এন্ট্রি যোগ হয়েছে।",
+    "entryUpdated": "এন্ট্রি হালনাগাদ হয়েছে।",
+    "entryDeleted": "এন্ট্রি মুছে ফেলা হয়েছে।",
+    "rateUpdated": "হার হালনাগাদ হয়েছে।",
+    "enterCredentials": "ইউজারনেম ও পাসওয়ার্ড দিন।",
+    "wrongCredentials": "ইউজারনেম বা পাসওয়ার্ড ভুল।",
+    "tooManyAttempts": "অনেকবার চেষ্টা করা হয়েছে। পরে আবার চেষ্টা করুন।"
+  },
+  "validation": {
+    "invalid": "মানটি সঠিক নয়।",
+    "dateInvalid": "একটি সঠিক তারিখ বেছে নিন।",
+    "currencyInvalid": "একটি মুদ্রা বেছে নিন।",
+    "typeInvalid": "একটি ধরন বেছে নিন।",
+    "selectionInvalid": "একটি সঠিক বিকল্প বেছে নিন।",
+    "amountInvalid": "শূন্যের চেয়ে বেশি একটি পরিমাণ দিন (সর্বোচ্চ ২ দশমিক ঘর)।",
+    "noteTooLong": "নোট ২০০ অক্ষরের মধ্যে রাখুন।",
+    "rateInvalid": "শূন্যের চেয়ে বেশি একটি হার দিন (সর্বোচ্চ ৪ দশমিক ঘর)।"
+  },
+  "errors": {
+    "title": "কিছু একটা সমস্যা হয়েছে",
+    "body": "MongoDB চালু আছে কিনা দেখুন, তারপর আবার চেষ্টা করুন।",
+    "retry": "আবার চেষ্টা করুন",
+    "notFoundTitle": "পৃষ্ঠাটি পাওয়া যায়নি",
+    "notFoundBack": "ড্যাশবোর্ডে ফিরে যান"
+  }
+}

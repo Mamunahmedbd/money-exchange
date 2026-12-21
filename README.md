@@ -14,7 +14,17 @@ pnpm seed                    # creates or updates the two admins
 pnpm dev
 ```
 
-Sign in with the admin name in lower case (for example `touhid`).
+Open <http://localhost:3000>. It redirects to `/en` or `/bn` from your browser language. Sign in with the admin name in lower case (for example `touhid`).
+
+## Languages
+
+English (`/en`) and Bengali (`/bn`), switched from the top bar or the sign-in page.
+
+- Text lives in `messages/en.json` and `messages/bn.json`. Keys are type-checked, and `pnpm test` fails if the two files differ in keys or placeholders.
+- Add a language: add its code in `i18n/locales.ts`, add `messages/<code>.json`, then run `pnpm test`.
+- Dates and numbers follow the language (Bengali digits in `/bn`). Amounts typed with Bengali digits are accepted.
+- Server actions return message codes, never text, so every message is translated in one place.
+- Notes you type stay in the language you typed them in.
 
 ## Demo data
 
