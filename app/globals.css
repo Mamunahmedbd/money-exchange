@@ -16,6 +16,8 @@ body {
   background: var(--color-ink);
   color: #fff;
   color-scheme: dark;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
 }
 
 @layer components {
@@ -23,7 +25,7 @@ body {
     @apply rounded-xl border border-line bg-panel;
   }
   .btn {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex min-h-10 cursor-pointer touch-manipulation items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60;
   }
   .btn-primary {
     @apply bg-brand hover:bg-brand-light;
@@ -34,16 +36,17 @@ body {
   .btn-danger {
     @apply bg-rose-700 hover:bg-rose-600;
   }
+  /* 16px on mobile prevents iOS Safari from auto-zooming on input focus. */
   .input {
-    @apply w-full rounded-lg border border-line bg-ink px-3 py-2 text-sm outline-none focus:border-brand-light;
+    @apply min-h-11 w-full rounded-lg border border-line bg-ink px-3 py-2 text-base outline-none focus:border-brand-light sm:min-h-10 sm:text-sm;
   }
   .table {
     @apply w-full text-left text-sm whitespace-nowrap;
   }
   .table th {
-    @apply bg-white/5 px-4 py-3 font-semibold text-muted first:pl-7;
+    @apply bg-white/5 px-3 py-3 font-semibold text-muted first:pl-4 sm:px-4 sm:first:pl-7;
   }
   .table td {
-    @apply border-t border-line/60 px-4 py-2.5 text-indigo-100 first:pl-7;
+    @apply border-t border-line/60 px-3 py-2.5 text-indigo-100 first:pl-4 sm:px-4 sm:first:pl-7;
   }
 }

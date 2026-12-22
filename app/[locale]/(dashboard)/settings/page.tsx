@@ -32,28 +32,28 @@ async function SettingsContent() {
   ]);
 
   return (
-    <div className="space-y-6">
-      <div className="grid gap-6 xl:grid-cols-2">
-        <section className="panel p-6">
+    <div className="space-y-4 sm:space-y-6">
+      <div className="grid gap-4 sm:gap-6 xl:grid-cols-2">
+        <section className="panel p-4 sm:p-6">
           <div className="mb-5 flex items-start gap-3">
             <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-brand/25 text-brand-light">
               <KeyRound className="size-5" />
             </span>
-            <div>
-              <h1 className="text-xl font-bold">{t("password.title")}</h1>
+            <div className="min-w-0">
+              <h1 className="text-lg font-bold sm:text-xl">{t("password.title")}</h1>
               <p className="mt-1 text-sm text-muted">{t("password.description")}</p>
             </div>
           </div>
           <ChangePasswordForm />
         </section>
 
-        <section className="panel p-6">
+        <section className="panel p-4 sm:p-6">
           <div className="mb-5 flex items-start gap-3">
             <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-emerald-500/20 text-gain">
               <UserPlus className="size-5" />
             </span>
-            <div>
-              <h2 className="text-xl font-bold">{t("addPartner.title")}</h2>
+            <div className="min-w-0">
+              <h2 className="text-lg font-bold sm:text-xl">{t("addPartner.title")}</h2>
               <p className="mt-1 text-sm text-muted">{t("addPartner.description")}</p>
             </div>
           </div>
@@ -62,9 +62,9 @@ async function SettingsContent() {
       </div>
 
       <section className="panel overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-3 px-7 py-4">
-          <h2 className="flex items-center gap-3 text-xl font-bold">
-            <Users className="size-6 text-brand-light" />
+        <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-7">
+          <h2 className="flex items-center gap-3 text-lg font-bold sm:text-xl">
+            <Users className="size-6 shrink-0 text-brand-light" />
             {t("team.title")}
           </h2>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white/5 px-3 py-1 text-xs font-semibold text-indigo-100">
@@ -73,7 +73,42 @@ async function SettingsContent() {
           </span>
         </div>
 
-        <div className="overflow-x-auto">
+        {/* Mobile card list */}
+        <ul className="divide-y divide-line/60 border-t border-line/60 md:hidden">
+          {accounts.map((account) => {
+            const isSelf = account.id === user.id;
+            const isSeedEpoch = account.createdAt.getTime() < 86_400_000;
+            return (
+              <li key={account.id} className="space-y-3 p-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="flex flex-wrap items-center gap-2 font-semibold text-white">
+                      <span className="size-2.5 shrink-0 rounded-full bg-gain" aria-hidden />
+                      <span className="truncate">{account.name}</span>
+                      {isSelf && (
+                        <span className="rounded-full bg-brand/30 px-2 py-0.5 text-xs font-medium text-brand-light">
+                          {t("team.you")}
+                        </span>
+                      )}
+                    </p>
+                    <p className="mt-0.5 font-mono text-xs text-muted">@{account.username}</p>
+                  </div>
+                  <span className="shrink-0 text-xs text-muted">
+                    {isSeedEpoch ? t("team.initialAccount") : format.date(account.createdAt)}
+                  </span>
+                </div>
+                {!isSelf && (
+                  <div>
+                    <ResetPasswordModal targetUserId={account.id} targetName={account.name} />
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+
+        {/* Desktop table */}
+        <div className="hidden overflow-x-auto md:block">
           <table className="table">
             <thead>
               <tr>

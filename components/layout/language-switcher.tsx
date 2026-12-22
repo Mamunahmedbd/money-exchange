@@ -14,7 +14,7 @@ export function LanguageSwitcher() {
   const query = Object.fromEntries(useSearchParams());
 
   return (
-    <nav aria-label={t("language")} className="flex rounded-lg border border-line p-0.5 text-sm font-semibold">
+    <nav aria-label={t("language")} className="flex shrink-0 rounded-lg border border-line p-0.5 text-xs font-semibold sm:text-sm">
       {routing.locales.map((locale) => (
         <Link
           key={locale}
@@ -22,7 +22,7 @@ export function LanguageSwitcher() {
           locale={locale}
           lang={locale}
           aria-current={locale === current ? "true" : undefined}
-          className="rounded-md px-3 py-1 text-muted hover:text-white aria-[current=true]:bg-brand aria-[current=true]:text-white"
+          className="rounded-md px-2.5 py-1.5 text-muted hover:text-white aria-[current=true]:bg-brand aria-[current=true]:text-white sm:px-3 sm:py-1"
         >
           {LOCALE_NAME[locale]}
         </Link>

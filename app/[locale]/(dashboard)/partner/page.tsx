@@ -36,14 +36,14 @@ async function PartnerAccount() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       <OwesCards />
-      <section className="panel max-w-3xl p-6">
-        <h1 className="mb-6 text-xl font-bold">{t("addTitle")}</h1>
+      <section className="panel max-w-3xl p-4 sm:p-6">
+        <h1 className="mb-5 text-lg font-bold sm:mb-6 sm:text-xl">{t("addTitle")}</h1>
         <EntryForm admins={admins} defaults={defaults} mode="add" />
       </section>
       <section className="panel overflow-hidden">
-        <h2 className="px-7 py-4 text-xl font-bold">{t("entriesTitle")}</h2>
+        <h2 className="px-4 py-4 text-lg font-bold sm:px-7 sm:text-xl">{t("entriesTitle")}</h2>
         <EntryTable admins={admins} />
       </section>
     </div>

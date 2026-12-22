@@ -25,7 +25,7 @@ export function ResetPasswordModal({ targetUserId, targetName }: ResetPasswordMo
         </>
       }
       triggerLabel={t("title", { name: targetName })}
-      triggerClassName="btn btn-ghost px-3 py-1.5 text-xs"
+      triggerClassName="btn btn-ghost w-full px-3 py-1.5 text-xs sm:w-auto"
     >
       {() => <ResetPasswordForm targetUserId={targetUserId} />}
     </Modal>
@@ -49,8 +49,8 @@ function ResetPasswordForm({ targetUserId }: { targetUserId: string }) {
       <Field label={t("confirmPassword")} error={state.errors?.confirmPassword}>
         <PasswordInput name="confirmPassword" autoComplete="new-password" minLength={8} />
       </Field>
-      <div className="flex flex-wrap items-center gap-4 pt-1">
-        <SubmitButton>{t("submit")}</SubmitButton>
+      <div className="flex flex-col items-stretch gap-3 pt-1 sm:flex-row sm:items-center sm:gap-4">
+        <SubmitButton className="btn btn-primary w-full sm:w-auto">{t("submit")}</SubmitButton>
         <FormMessage state={state} />
       </div>
     </form>

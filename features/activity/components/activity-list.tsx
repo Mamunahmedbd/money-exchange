@@ -21,11 +21,11 @@ export async function ActivityList() {
     });
 
     return (
-      <li key={id} className="flex flex-wrap justify-between gap-2 border-b border-line/60 pb-3">
-        <span>
+      <li key={id} className="flex flex-col gap-1 border-b border-line/60 pb-3 last:border-b-0 last:pb-0 sm:flex-row sm:flex-wrap sm:justify-between sm:gap-2">
+        <span className="leading-snug">
           <strong>{actor}</strong> · {event}
         </span>
-        <time className="text-muted">{format.dateTime(at)}</time>
+        <time className="text-xs text-muted sm:text-sm">{format.dateTime(at)}</time>
       </li>
     );
   });

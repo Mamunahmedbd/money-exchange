@@ -11,7 +11,7 @@ export async function SummaryCards() {
   ]);
 
   return (
-    <div className="grid grid-cols-[repeat(auto-fit,minmax(16rem,1fr))] gap-4 xl:gap-6">
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3 xl:gap-6">
       <Card
         label={t("totalRmb")}
         value={format.money(totals.RMB, "RMB")}
@@ -29,8 +29,8 @@ export async function SummaryCards() {
       <Card
         label={t("totalTransactions")}
         value={format.integer(count)}
-        icon={<List className="size-10" strokeWidth={2.5} />}
-        tone="border-blue-500/50 from-[#132463] to-[#122052]"
+        icon={<List className="size-7 sm:size-9 xl:size-10" strokeWidth={2.5} />}
+        tone="border-blue-500/50 from-[#132463] to-[#122052] sm:col-span-2 xl:col-span-1"
         badge="bg-blue-800"
       />
     </div>
@@ -45,13 +45,16 @@ function Card({ label, value, icon, tone, badge }: {
   badge: string;
 }) {
   return (
-    <section className={`flex items-center gap-5 rounded-xl border bg-gradient-to-br p-6 xl:px-8 ${tone}`}>
-      <span aria-hidden className={`grid size-22 shrink-0 place-items-center rounded-full text-5xl font-bold ${badge}`}>
+    <section className={`flex min-w-0 items-center gap-4 rounded-xl border bg-gradient-to-br p-4 sm:gap-5 sm:p-5 xl:px-7 xl:py-6 ${tone}`}>
+      <span
+        aria-hidden
+        className={`grid size-14 shrink-0 place-items-center rounded-full text-3xl font-bold sm:size-18 sm:text-4xl xl:size-20 xl:text-5xl ${badge}`}
+      >
         {icon}
       </span>
-      <div>
-        <h2 className="font-semibold text-indigo-100">{label}</h2>
-        <p className="mt-1 text-3xl font-bold whitespace-nowrap 2xl:text-4xl">{value}</p>
+      <div className="min-w-0">
+        <h2 className="truncate text-sm font-semibold text-indigo-100 sm:text-base">{label}</h2>
+        <p className="mt-0.5 truncate text-2xl font-bold tabular-nums sm:mt-1 sm:text-3xl 2xl:text-4xl">{value}</p>
       </div>
     </section>
   );

@@ -32,16 +32,16 @@ async function Dashboard({ searchParams }: Pick<PageProps<"/[locale]">, "searchP
   const result = await getTransactions({ page: Number(page) || 1, pageSize: PAGE_SIZE });
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       <RateCard />
       <SummaryCards />
       <OwesCards />
       <section className="panel overflow-hidden">
-        <div className="flex items-center justify-between gap-4 px-7 py-4">
-          <h2 className="flex items-center gap-5 text-xl font-bold">
-            <History className="size-8" /> {t("historyTitle")}
+        <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-7">
+          <h2 className="flex items-center gap-3 text-lg font-bold sm:gap-4 sm:text-xl">
+            <History className="size-6 shrink-0 sm:size-7" /> {t("historyTitle")}
           </h2>
-          <Link href="/add-transaction" className="btn btn-primary">
+          <Link href="/add-transaction" className="btn btn-primary w-full sm:w-auto">
             <Plus className="size-5" /> {t("add")}
           </Link>
         </div>

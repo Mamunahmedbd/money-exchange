@@ -35,8 +35,8 @@ async function NewTransaction() {
   };
 
   return (
-    <section className="panel max-w-3xl p-6">
-      <h1 className="mb-6 text-xl font-bold">{t("addTitle")}</h1>
+    <section className="panel max-w-3xl p-4 sm:p-6">
+      <h1 className="mb-5 text-lg font-bold sm:mb-6 sm:text-xl">{t("addTitle")}</h1>
       <TransactionForm action={createTransaction} admins={admins} defaults={defaults} mode="add" redirectTo="/" />
     </section>
   );

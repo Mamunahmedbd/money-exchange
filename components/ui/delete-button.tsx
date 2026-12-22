@@ -21,7 +21,7 @@ export function DeleteButton({ action, id, label, message }: DeleteButtonProps) 
       title={t("delete")}
       trigger={<Trash2 className="size-4" />}
       triggerLabel={label}
-      triggerClassName="cursor-pointer rounded-md p-1.5 text-muted hover:bg-white/10 hover:text-loss"
+      triggerClassName="grid size-9 cursor-pointer place-items-center rounded-md text-muted hover:bg-white/10 hover:text-loss sm:size-8"
     >
       {(close) => <ConfirmForm action={action} id={id} message={message} close={close} />}
     </Modal>

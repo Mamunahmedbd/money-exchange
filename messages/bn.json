@@ -21,7 +21,14 @@
     "settings": "সেটিংস",
     "admins": "অ্যাডমিন:",
     "signOut": "সাইন আউট",
-    "language": "ভাষা"
+    "language": "ভাষা",
+    "mobile": {
+      "dashboard": "হোম",
+      "addTransaction": "যোগ",
+      "partnerAccount": "পার্টনার",
+      "history": "ইতিহাস",
+      "settings": "সেটিংস"
+    }
   },
   "auth": {
     "signInTitle": "সাইন ইন",

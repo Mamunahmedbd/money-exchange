@@ -27,7 +27,7 @@ export function EntryActions({ row, admins }: { row: PartnerEntryRow; admins: Ad
         title={t("editTitle")}
         trigger={<Pencil className="size-4" />}
         triggerLabel={t("editLabel")}
-        triggerClassName="cursor-pointer rounded-md p-1.5 text-muted hover:bg-white/10 hover:text-white"
+        triggerClassName="grid size-9 cursor-pointer place-items-center rounded-md text-muted hover:bg-white/10 hover:text-white sm:size-8"
       >
         {(close) => <EntryForm admins={admins} defaults={defaults} mode="save" onSuccess={close} />}
       </Modal>

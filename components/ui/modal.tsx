@@ -36,13 +36,18 @@ export function Modal({ title, trigger, triggerClassName, triggerLabel, children
           ref={ref}
           aria-labelledby={titleId}
           onClose={close}
-          className="panel m-auto w-[min(32rem,calc(100vw-2rem))] p-6 text-start whitespace-normal text-white backdrop:bg-black/70"
+          className="panel m-auto max-h-[calc(100dvh-2rem)] w-[min(32rem,calc(100vw-1.5rem))] overflow-y-auto overscroll-contain p-4 text-start whitespace-normal text-white backdrop:bg-black/70 sm:p-6"
         >
-          <div className="mb-4 flex items-center justify-between">
-            <h2 id={titleId} className="text-lg font-bold">
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <h2 id={titleId} className="text-base font-bold sm:text-lg">
               {title}
             </h2>
-            <button type="button" onClick={close} aria-label={t("close")} className="cursor-pointer text-muted hover:text-white">
+            <button
+              type="button"
+              onClick={close}
+              aria-label={t("close")}
+              className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-lg text-muted hover:bg-white/10 hover:text-white"
+            >
               <X className="size-5" />
             </button>
           </div>

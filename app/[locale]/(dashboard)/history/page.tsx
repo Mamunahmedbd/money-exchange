@@ -50,34 +50,34 @@ async function HistoryContent({ searchParams }: Pick<PageProps<"/[locale]/histor
   ]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       <section className="panel overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-4 px-7 py-4">
-          <h1 className="text-xl font-bold">{t("title")}</h1>
+        <div className="flex flex-col gap-3 px-4 py-4 sm:px-7 lg:flex-row lg:items-center lg:justify-between">
+          <h1 className="text-lg font-bold sm:text-xl">{t("title")}</h1>
           <Form
             action={getPathname({ href: "/history", locale })}
             key={`${type}-${currency}-${search}`}
-            className="flex flex-wrap gap-2"
+            className="grid w-full grid-cols-2 gap-2 sm:flex sm:flex-wrap lg:w-auto"
           >
             <input
               name="q"
               aria-label={t("searchLabel")}
               placeholder={t("searchPlaceholder")}
               defaultValue={search}
-              className="input !w-48"
+              className="input col-span-2 sm:!w-48"
             />
-            <select name="type" aria-label={t("typeLabel")} defaultValue={type ?? ""} className="input !w-auto">
+            <select name="type" aria-label={t("typeLabel")} defaultValue={type ?? ""} className="input sm:!w-auto">
               <option value="">{t("allTypes")}</option>
               <option value="payment">{types("payment")}</option>
               <option value="receive">{types("receive")}</option>
             </select>
-            <select name="currency" aria-label={t("currencyLabel")} defaultValue={currency ?? ""} className="input !w-auto">
+            <select name="currency" aria-label={t("currencyLabel")} defaultValue={currency ?? ""} className="input sm:!w-auto">
               <option value="">{t("allCurrencies")}</option>
               {CURRENCIES.map((value) => (
                 <option key={value}>{value}</option>
               ))}
             </select>
-            <button type="submit" className="btn btn-primary">
+            <button type="submit" className="btn btn-primary col-span-2 sm:w-auto">
               <Search className="size-4" /> {t("filter")}
             </button>
           </Form>
@@ -90,18 +90,18 @@ async function HistoryContent({ searchParams }: Pick<PageProps<"/[locale]/histor
         />
       </section>
 
-      <div className="grid gap-6 xl:grid-cols-[2fr_1fr]">
-        <section className="panel p-6">
+      <div className="grid gap-4 sm:gap-6 xl:grid-cols-[2fr_1fr]">
+        <section className="panel p-4 sm:p-6">
           <h2 className="mb-4 text-lg font-bold">{t("activityTitle")}</h2>
           <ActivityList />
         </section>
-        <section className="panel p-6">
+        <section className="panel p-4 sm:p-6">
           <h2 className="mb-4 text-lg font-bold">{t("ratesTitle")}</h2>
           <ul className="space-y-3 text-sm">
             {rates.map((rate) => (
-              <li key={rate.id} className="border-b border-line/60 pb-3">
+              <li key={rate.id} className="border-b border-line/60 pb-3 last:border-b-0 last:pb-0">
                 <p className="font-bold">{t("rateValue", { rate: format.rate(rate.rate) })}</p>
-                <p className="text-muted">
+                <p className="text-xs text-muted sm:text-sm">
                   {rate.updatedBy} · {format.dateTime(rate.updatedAt)}
                 </p>
               </li>

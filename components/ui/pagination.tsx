@@ -10,7 +10,7 @@ interface PaginationProps {
   params?: Record<string, string | undefined>;
 }
 
-const base = "grid size-8 place-items-center rounded-md text-sm font-semibold";
+const base = "grid size-9 place-items-center rounded-md text-sm font-semibold sm:size-8";
 
 export async function Pagination({ page, pageCount, pathname, params = {} }: PaginationProps) {
   const [t, format] = await Promise.all([getTranslations("pagination"), getFormatters()]);

@@ -62,8 +62,10 @@ export function TransactionForm({ action, admins, defaults, mode, onSuccess, red
       <Field label={t("note")} error={state.errors?.note}>
         <input name="note" maxLength={200} defaultValue={values.note} className="input" />
       </Field>
-      <div className="flex items-center gap-4 sm:col-span-2">
-        <SubmitButton>{mode === "add" ? t("submitAdd") : t("submitSave")}</SubmitButton>
+      <div className="flex flex-col items-stretch gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:gap-4">
+        <SubmitButton className="btn btn-primary w-full sm:w-auto">
+          {mode === "add" ? t("submitAdd") : t("submitSave")}
+        </SubmitButton>
         <FormMessage state={state} />
       </div>
     </form>

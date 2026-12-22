@@ -39,7 +39,7 @@ export async function OwesCards() {
   ]);
 
   return (
-    <div className="grid grid-cols-[repeat(auto-fit,minmax(18rem,1fr))] gap-4 xl:gap-6">
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-[repeat(auto-fit,minmax(17rem,1fr))] sm:gap-4 xl:gap-6">
       {admins.map((admin, index) => (
         <OwesCard
           key={admin.id}
@@ -64,13 +64,18 @@ function OwesCard({ admin, tone, title, money }: {
   const Icon = tone.icon;
 
   return (
-    <section className={`flex items-center gap-9 rounded-xl border bg-gradient-to-br px-6 py-5 ${tone.card}`}>
-      <span aria-hidden className={`grid size-21 shrink-0 place-items-center rounded-full ${tone.badge}`}>
-        <Icon className="size-11" fill="currentColor" />
+    <section
+      className={`flex min-w-0 items-center gap-4 rounded-xl border bg-gradient-to-br p-4 sm:gap-6 sm:px-6 sm:py-5 xl:gap-8 ${tone.card}`}
+    >
+      <span
+        aria-hidden
+        className={`grid size-14 shrink-0 place-items-center rounded-full sm:size-18 xl:size-20 ${tone.badge}`}
+      >
+        <Icon className="size-7 sm:size-9 xl:size-11" fill="currentColor" />
       </span>
-      <div>
-        <h2 className="font-semibold text-indigo-100">{title}</h2>
-        <p className={`flex flex-wrap gap-x-6 text-4xl font-bold ${tone.value}`}>
+      <div className="min-w-0">
+        <h2 className="truncate text-sm font-semibold text-indigo-100 sm:text-base">{title}</h2>
+        <p className={`mt-0.5 flex flex-wrap gap-x-4 gap-y-0.5 text-2xl font-bold tabular-nums sm:gap-x-6 sm:text-3xl xl:text-4xl ${tone.value}`}>
           {shown.map((balance) => (
             <span key={balance.currency}>{money(balance.amountMinor, balance.currency)}</span>
           ))}

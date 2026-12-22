@@ -13,7 +13,7 @@ export function RateEditor({ rate }: { rate?: number }) {
     <Modal
       title={t("editTitle")}
       trigger={common("edit")}
-      triggerClassName="btn border border-brand-light/60 bg-brand/40 px-5 py-3 hover:bg-brand"
+      triggerClassName="btn w-full border border-brand-light/60 bg-brand/40 px-5 py-2.5 hover:bg-brand sm:w-auto sm:py-3"
     >
       {(close) => <RateForm rate={rate} close={close} />}
     </Modal>

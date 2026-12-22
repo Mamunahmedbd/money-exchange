@@ -21,7 +21,14 @@
     "settings": "Settings",
     "admins": "Admins:",
     "signOut": "Sign out",
-    "language": "Language"
+    "language": "Language",
+    "mobile": {
+      "dashboard": "Home",
+      "addTransaction": "Add",
+      "partnerAccount": "Partner",
+      "history": "History",
+      "settings": "Settings"
+    }
   },
   "auth": {
     "signInTitle": "Sign in",

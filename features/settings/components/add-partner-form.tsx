@@ -43,8 +43,8 @@ export function AddPartnerForm() {
         <PasswordInput name="confirmPassword" autoComplete="new-password" minLength={8} />
       </Field>
       <p className="text-xs text-muted sm:col-span-2">{t("hint")}</p>
-      <div className="flex flex-wrap items-center gap-4 pt-1 sm:col-span-2">
-        <SubmitButton>{t("submit")}</SubmitButton>
+      <div className="flex flex-col items-stretch gap-3 pt-1 sm:col-span-2 sm:flex-row sm:items-center sm:gap-4">
+        <SubmitButton className="btn btn-primary w-full sm:w-auto">{t("submit")}</SubmitButton>
         <FormMessage state={state} />
       </div>
     </form>
