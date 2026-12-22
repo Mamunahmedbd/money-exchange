@@ -6,7 +6,7 @@ import { routing } from "@/i18n/routing";
 const handleLocale = createIntlMiddleware(routing);
 
 /** Pages that need a signed-in admin, without the locale prefix. */
-const PROTECTED = new Set(["/", "/add-transaction", "/partner", "/history"]);
+const PROTECTED = new Set(["/", "/add-transaction", "/partner", "/history", "/settings"]);
 
 /**
  * Picks the locale (redirecting unprefixed URLs), then makes an optimistic

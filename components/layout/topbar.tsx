@@ -1,9 +1,10 @@
-import { CalendarDays, ChevronDown, CircleUserRound, LogOut } from "lucide-react";
+import { CalendarDays, ChevronDown, CircleUserRound, LogOut, Settings } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { logout } from "@/features/auth/actions";
 import { requireUser } from "@/features/auth/session";
 import { getFormatters } from "@/i18n/formatters";
+import { Link } from "@/i18n/navigation";
 import { LanguageSwitcher } from "./language-switcher";
 
 export async function Topbar() {
@@ -25,11 +26,16 @@ export async function Topbar() {
           {user.name}
           <ChevronDown className="size-4" />
         </summary>
-        <form action={logout} className="panel absolute end-0 z-10 mt-2 w-40 p-1">
-          <button className="btn w-full justify-start hover:bg-white/10">
-            <LogOut className="size-4" /> {t("signOut")}
-          </button>
-        </form>
+        <div className="panel absolute end-0 z-10 mt-2 w-44 space-y-1 p-1">
+          <Link href="/settings" className="btn w-full justify-start hover:bg-white/10">
+            <Settings className="size-4" /> {t("settings")}
+          </Link>
+          <form action={logout}>
+            <button className="btn w-full justify-start hover:bg-white/10">
+              <LogOut className="size-4" /> {t("signOut")}
+            </button>
+          </form>
+        </div>
       </details>
     </>
   );

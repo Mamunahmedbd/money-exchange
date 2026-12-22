@@ -17,6 +17,18 @@ const tones = [
     badge: "bg-emerald-700",
     value: "text-gain",
   },
+  {
+    icon: User,
+    card: "border-sky-500/40 from-[#102a4c] to-[#0f1f40]",
+    badge: "bg-sky-700",
+    value: "text-sky-300",
+  },
+  {
+    icon: Users,
+    card: "border-amber-500/40 from-[#3b2310] to-[#26180f]",
+    badge: "bg-amber-700",
+    value: "text-amber-300",
+  },
 ];
 
 export async function OwesCards() {

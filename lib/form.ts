@@ -19,7 +19,12 @@ export type FeedbackCode =
   | "rateUpdated"
   | "enterCredentials"
   | "wrongCredentials"
-  | "tooManyAttempts";
+  | "tooManyAttempts"
+  | "passwordChanged"
+  | "currentPasswordWrong"
+  | "partnerAdded"
+  | "usernameTaken"
+  | "passwordReset";
 
 export interface FormState {
   status: "idle" | "success" | "error";

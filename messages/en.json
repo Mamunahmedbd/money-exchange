@@ -18,6 +18,7 @@
     "addTransaction": "Add Transaction",
     "partnerAccount": "Partner Account",
     "history": "History",
+    "settings": "Settings",
     "admins": "Admins:",
     "signOut": "Sign out",
     "language": "Language"
@@ -145,7 +146,57 @@
     "entryCreated": "Added {kind, select, due {a due} settlement {a settlement} other {an entry}} of {amount} for {name}",
     "entryUpdated": "Edited {kind, select, due {a due} settlement {a settlement} other {an entry}} of {amount} for {name}",
     "entryDeleted": "Deleted {kind, select, due {a due} settlement {a settlement} other {an entry}} of {amount}",
-    "rateUpdated": "Set the rate to 1 RMB = {rate} BDT"
+    "rateUpdated": "Set the rate to 1 RMB = {rate} BDT",
+    "passwordChanged": "Changed their password",
+    "partnerAdded": "Added partner {name}",
+    "passwordReset": "Reset password for {name}"
+  },
+  "settings": {
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "password": {
+      "title": "Change Password",
+      "description": "Update your account password. Other signed-in devices will be signed out.",
+      "current": "Current Password",
+      "new": "New Password",
+      "confirm": "Confirm New Password",
+      "hint": "Use at least 8 characters.",
+      "submit": "Update password"
+    },
+    "addPartner": {
+      "title": "Add Partner",
+      "description": "Create a login for another partner. They will appear across transactions and partner balances.",
+      "name": "Display Name",
+      "namePlaceholder": "e.g. Rahim",
+      "username": "Username",
+      "usernamePlaceholder": "e.g. rahim",
+      "password": "Initial Password",
+      "confirmPassword": "Confirm Password",
+      "hint": "Username uses 3–32 lowercase letters, numbers, dots, underscores, or hyphens. Password must be at least 8 characters.",
+      "submit": "Add partner"
+    },
+    "team": {
+      "title": "Partners & Admins",
+      "count": "{count} active",
+      "you": "You",
+      "initialAccount": "Initial account",
+      "useFormAbove": "Use Change Password",
+      "columns": {
+        "name": "Name",
+        "username": "Username",
+        "added": "Added",
+        "actions": "Actions"
+      }
+    },
+    "resetPassword": {
+      "button": "Reset password",
+      "title": "Reset password for {name}",
+      "description": "Confirm your own password to set a new password for this partner. Their active sessions will be signed out.",
+      "adminPassword": "Your Current Password",
+      "newPassword": "New Password",
+      "confirmPassword": "Confirm New Password",
+      "submit": "Reset password"
+    }
   },
   "pagination": {
     "label": "Pagination",
@@ -167,7 +218,12 @@
     "rateUpdated": "Rate updated.",
     "enterCredentials": "Enter your username and password.",
     "wrongCredentials": "Wrong username or password.",
-    "tooManyAttempts": "Too many attempts. Try again later."
+    "tooManyAttempts": "Too many attempts. Try again later.",
+    "passwordChanged": "Password updated. Other devices have been signed out.",
+    "currentPasswordWrong": "Current password is incorrect.",
+    "partnerAdded": "Partner added and ready to sign in.",
+    "usernameTaken": "That username is already in use.",
+    "passwordReset": "Partner password updated and their active sessions were signed out."
   },
   "validation": {
     "invalid": "This value is not valid.",
@@ -177,7 +233,17 @@
     "selectionInvalid": "Choose a valid option.",
     "amountInvalid": "Enter a positive amount (up to 2 decimals).",
     "noteTooLong": "Keep the note under 200 characters.",
-    "rateInvalid": "Enter a rate above zero with up to 4 decimals."
+    "rateInvalid": "Enter a rate above zero with up to 4 decimals.",
+    "passwordRequired": "Enter a password.",
+    "passwordTooShort": "Use at least 8 characters.",
+    "passwordTooLong": "Keep the password under 200 characters.",
+    "passwordMismatch": "Passwords do not match.",
+    "passwordUnchanged": "Choose a password different from your current one.",
+    "currentPasswordWrong": "Current password is incorrect.",
+    "nameTooShort": "Enter at least 2 characters.",
+    "nameTooLong": "Keep the name under 60 characters.",
+    "usernameInvalid": "Use 3–32 lowercase letters, numbers, dots, underscores, or hyphens.",
+    "usernameTaken": "That username is already in use."
   },
   "errors": {
     "title": "Something went wrong",

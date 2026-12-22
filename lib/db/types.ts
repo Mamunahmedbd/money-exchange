@@ -63,7 +63,10 @@ export type ActivityCode =
   | "entryCreated"
   | "entryUpdated"
   | "entryDeleted"
-  | "rateUpdated";
+  | "rateUpdated"
+  | "passwordChanged"
+  | "partnerAdded"
+  | "passwordReset";
 
 /** Facts about an event. Text is built from these at render time, in the reader's language. */
 export interface ActivityData {
@@ -80,4 +83,17 @@ export interface ActivityDoc {
   code: ActivityCode;
   data: ActivityData;
   at: Date;
+}
+
+export type SeedStatus = "in_progress" | "failed" | "completed" | "skipped";
+export type SeedSource = "auto" | "cli:demo" | "cli:admins";
+
+export interface SystemMetaDoc {
+  _id: string;
+  status: SeedStatus;
+  source: SeedSource;
+  version: number;
+  startedAt: Date;
+  completedAt?: Date;
+  failedAt?: Date;
 }

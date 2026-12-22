@@ -1,6 +1,7 @@
 /** Creates the two admins, or resets their passwords. Usage: pnpm seed */
 import { MongoClient } from "mongodb";
 import { hashPassword } from "../features/auth/password.ts";
+import { markInitialSeedState } from "../lib/db/seed.ts";
 import { env } from "../lib/env.ts";
 
 const admins = [1, 2].map((n) => {
@@ -36,6 +37,7 @@ try {
     }
     console.log(`${upsertedCount ? "Created" : "Updated"} admin "${username}" in ${env.mongoDb}`);
   }
+  await markInitialSeedState(db, "cli:admins", "skipped");
 } finally {
   await client.close();
 }

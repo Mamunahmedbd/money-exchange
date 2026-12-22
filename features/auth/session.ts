@@ -32,6 +32,22 @@ export async function destroySession() {
   store.delete(SESSION_COOKIE);
 }
 
+/** Signs the user out on every other device while keeping the current session alive. */
+export async function revokeOtherSessions(userId: ObjectId) {
+  const token = (await cookies()).get(SESSION_COOKIE)?.value;
+  const sessions = await collections.sessions();
+  if (token) {
+    await sessions.deleteMany({ userId, _id: { $ne: hashToken(token) } });
+  } else {
+    await sessions.deleteMany({ userId });
+  }
+}
+
+/** Signs a user out on every device (used when another admin resets their password). */
+export async function revokeAllSessions(userId: ObjectId) {
+  await (await collections.sessions()).deleteMany({ userId });
+}
+
 /** The signed-in admin, or null. Memoised per request. */
 export const getCurrentUser = cache(async () => {
   const token = (await cookies()).get(SESSION_COOKIE)?.value;

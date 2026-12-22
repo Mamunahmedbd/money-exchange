@@ -1,6 +1,7 @@
 import "server-only";
 import { MongoClient, type Db, type Document } from "mongodb";
 import { env } from "../env";
+import { ensureInitialSeed } from "./seed";
 import type {
   ActivityDoc,
   PartnerEntryDoc,
@@ -19,16 +20,22 @@ async function connect(): Promise<Db> {
   }).connect();
   const db = client.db(env.mongoDb);
 
-  await Promise.all([
-    db.collection("users").createIndex({ username: 1 }, { unique: true }),
-    db.collection("sessions").createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
-    db.collection("transactions").createIndex({ deletedAt: 1, date: -1, createdAt: -1 }),
-    db.collection("partnerEntries").createIndex({ deletedAt: 1, date: -1, createdAt: -1 }),
-    db.collection("rates").createIndex({ updatedAt: -1 }),
-    db.collection("activity").createIndex({ at: -1 }),
-  ]);
+  try {
+    await Promise.all([
+      db.collection("users").createIndex({ username: 1 }, { unique: true }),
+      db.collection("sessions").createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
+      db.collection("transactions").createIndex({ deletedAt: 1, date: -1, createdAt: -1 }),
+      db.collection("partnerEntries").createIndex({ deletedAt: 1, date: -1, createdAt: -1 }),
+      db.collection("rates").createIndex({ updatedAt: -1 }),
+      db.collection("activity").createIndex({ at: -1 }),
+    ]);
 
-  return db;
+    await ensureInitialSeed(db);
+    return db;
+  } catch (error) {
+    await client.close().catch(() => {});
+    throw error;
+  }
 }
 
 function getDb() {

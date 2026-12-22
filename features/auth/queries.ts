@@ -9,13 +9,28 @@ export interface Admin {
   name: string;
 }
 
-export const getAdmins = cache(async (): Promise<Admin[]> => {
+export interface AdminAccount extends Admin {
+  username: string;
+  createdAt: Date;
+}
+
+export const getAdminAccounts = cache(async (): Promise<AdminAccount[]> => {
   await requireUser();
   const users = await (await collections.users())
-    .find({}, { projection: { name: 1 } })
+    .find({}, { projection: { name: 1, username: 1, createdAt: 1 } })
     .sort({ createdAt: 1 })
     .toArray();
-  return users.map((user) => ({ id: user._id.toHexString(), name: user.name }));
+  return users.map((user) => ({
+    id: user._id.toHexString(),
+    name: user.name,
+    username: user.username,
+    createdAt: user.createdAt,
+  }));
+});
+
+export const getAdmins = cache(async (): Promise<Admin[]> => {
+  const accounts = await getAdminAccounts();
+  return accounts.map(({ id, name }) => ({ id, name }));
 });
 
 /** Lookup for showing who did what. */

@@ -26,10 +26,15 @@ English (`/en`) and Bengali (`/bn`), switched from the top bar or the sign-in pa
 - Server actions return message codes, never text, so every message is translated in one place.
 - Notes you type stay in the language you typed them in.
 
-## Demo data
+## Demo data & first-time auto-seed
 
-Loads the figures from the design reference into a separate database.
-It drops that database first, and only accepts names ending in `_demo`.
+On a **brand-new empty database** (including a fresh Vercel production deploy), the app automatically seeds the demo dataset once on its first database connection using an atomic lock (`systemMeta`):
+
+- **Default demo logins:** `touhid` or `partner` with password `demo-password-123` (override via `DEMO_PASSWORD`, or `ADMIN1_NAME` / `ADMIN1_PASSWORD` and `ADMIN2_NAME` / `ADMIN2_PASSWORD` in your environment variables before first deploy).
+- **Safe & one-time:** Once initialized—or if the database already has users or ledger data—auto-seeding never runs again and never resets passwords or sessions.
+- **Opt out:** Set `AUTO_SEED=false` in your environment variables to disable automatic seeding.
+
+To reset and re-seed a local throwaway `*_demo` database manually:
 
 ```powershell
 $env:MONGODB_DB = "money_exchange_demo"

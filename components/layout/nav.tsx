@@ -1,6 +1,6 @@
 "use client";
 
-import { History, House, Plus, Users } from "lucide-react";
+import { History, House, Plus, Settings, Users } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 
@@ -9,6 +9,7 @@ const links = [
   { href: "/add-transaction", key: "addTransaction", icon: Plus },
   { href: "/partner", key: "partnerAccount", icon: Users },
   { href: "/history", key: "history", icon: History },
+  { href: "/settings", key: "settings", icon: Settings },
 ] as const;
 
 export function Nav() {
